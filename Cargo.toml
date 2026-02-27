@@ -1,0 +1,21 @@
+[package]
+name = "identifier_safety"
+version = "0.1.0"
+edition = "2024"
+description = "Unicode confusable character detection and canonicalization"
+license = "MIT"
+
+[dependencies]
+phf = { version = "0.13.1", features = ["macros"] }
+unicode-normalization = "0.1.25"
+# Optional: only needed when building the `generate` binary
+phf_codegen = { version = "0.13.1", optional = true }
+ureq = { version = "3.2.0", optional = true }
+
+[features]
+generate = ["dep:phf_codegen", "dep:ureq"]
+
+[[bin]]
+name = "generate"
+path = "src/bin/generate.rs"
+required-features = ["generate"]
